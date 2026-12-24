@@ -1,0 +1,51 @@
+// Generated file, DON'T EDIT IT
+package "daizime/moon-hocr-audit"
+
+import {
+  "moonbitlang/core/debug",
+}
+
+// Values
+pub fn audit_hocr(String, threshold? : Int32) -> Result[Audit, String]
+
+pub fn privacy_summary(Audit) -> String
+
+// Errors
+
+// Types and methods
+#derive(Eq, @debug.Debug)
+pub(all) struct Audit {
+  pages : Int32
+  lines : Int32
+  words : Array[Word]
+  findings : Array[Finding]
+}
+
+#derive(Eq, @debug.Debug)
+pub(all) struct Box {
+  x0 : Int32
+  y0 : Int32
+  x1 : Int32
+  y1 : Int32
+}
+
+#derive(Eq, @debug.Debug)
+pub(all) struct Finding {
+  page : Int32
+  line : Int32
+  word : Int32
+  code : String
+}
+
+#derive(Eq, @debug.Debug)
+pub(all) struct Word {
+  page : Int32
+  line : Int32
+  text : String
+  bbox : Box?
+  confidence : Int32?
+}
+
+// Type aliases
+
+// Traits

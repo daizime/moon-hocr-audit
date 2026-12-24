@@ -1,0 +1,7 @@
+import {
+  "daizime/moon-hocr-audit" @lib,
+  "moonbitlang/core/env",
+  "moonbitlang/x/fs",
+}
+
+pkgtype(kind: "executable")
